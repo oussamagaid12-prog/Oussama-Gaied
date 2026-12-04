@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 Teleoperation | Oussama Gaied</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Oussama Gaied</a><nav class="links"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="research.html">Research</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<p class="crumbs"><a href="projects.html">Projects</a> / ROS 2 Teleoperation</p>
+<h1>ROS 2 Teleoperation Demonstrator for a Surface Vessel under Degraded Communications</h1>
+<p class="meta">Personal robotics project, in progress · ROS 2 on Ubuntu</p>
+<ul class="chips"><li>ROS 2</li><li>Python</li><li>RViz</li><li>Ubuntu</li><li>Simulation</li><li>Autopilot</li></ul>
+<h2>Overview</h2>
+<p>This demonstrator studies how to teleoperate a surface vessel when the communication link is degraded, with delay or lost data. It is part of my move toward research in robotics and autonomous systems, and it is also how I trained myself on ROS 2 under Ubuntu.</p>
+<h2>Simulation scene</h2>
+<p>The ROS 2 package starts three nodes from one launch file: a vessel simulator, a communication link whose delay can be changed at runtime, and RViz for display. The scene shows the vessel (blue) and three obstacles (red), with a label that reports the state of the communication link.</p>
+<div class="gallery"><figure><img src="assets/ros2-rviz-scene.jpg" alt="RViz scene with the vessel and three obstacles" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Simulation scene in RViz and the launch of the demonstrator</figcaption></figure></div>
+<h2>Autopilot</h2>
+<p>I implemented an autopilot node that makes the vessel follow a series of waypoints. The trajectory is drawn in green in RViz, and the terminal confirms each waypoint (1/5 to 5/5) until the final destination is reached.</p>
+<div class="gallery"><figure><img src="assets/ros2-autopilot.jpg" alt="Vessel trajectory in RViz and autopilot log" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Autopilot run: trajectory in green and waypoints reached</figcaption></figure></div>
+<h2>Next steps</h2>
+<p>The project is ongoing. I plan to go further on the teleoperation itself and on handling communication delays.</p>
+<p><a class="btn alt" href="project-tia-factoryio.html">Previous: TIA Portal and Factory I/O</a></p>
+</main>
+<footer><div class="wrap">© 2026 Oussama Gaied · <a href="mailto:oussama.gaid@hotmail.fr">Email</a> · <a href="https://www.linkedin.com/in/gaid-oussama">LinkedIn</a> · <a href="cv.pdf">CV</a></div></footer>
+<div id="lb"><img alt=""></div>
+<script>
+var lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.gallery img').forEach(function(i){i.addEventListener('click',function(){li.src=i.src;lb.style.display='flex'})});
+lb.addEventListener('click',function(){lb.style.display='none'});
+</script>
+</body></html>

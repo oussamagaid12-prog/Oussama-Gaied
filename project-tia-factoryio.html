@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA Portal and Factory I/O | Oussama Gaied</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Oussama Gaied</a><nav class="links"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="research.html">Research</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<p class="crumbs"><a href="projects.html">Projects</a> / TIA Portal and Factory I/O</p>
+<h1>PLC Programming with TIA Portal V19 and a Factory I/O Simulation</h1>
+<p class="meta">Personal automation project · Siemens S7-1200 · Tested in simulation, without a real machine</p>
+<ul class="chips"><li>TIA Portal V19</li><li>Siemens S7-1200</li><li>Ladder</li><li>SCL</li><li>FBD</li><li>S7-PLCSIM</li><li>Factory I/O</li></ul>
+<h2>Overview</h2>
+<p>A complete production line is controlled by a Siemens S7-1200 programmed in TIA Portal V19. To test the program without a real installation, the PLC is connected to a 3D scene in Factory I/O, where virtual sensors and actuators exchange inputs and outputs with the controller. Errors show up in simulation, before any trial on real equipment.</p>
+<h2>The simulated line</h2>
+<p>The Factory I/O scene is a full production line with assembly stations, robots, conveyors and automated warehouses. Blue, green and metal products are detected, assembled from a base and a lid, stacked and then stored in the warehouse that matches their type.</p>
+<div class="gallery"><figure><img src="assets/factoryio-scene.jpg" alt="Factory I/O scene of the production line" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Factory I/O scene: assembly stations, robots, conveyors and automated warehouses</figcaption></figure></div>
+<h2>The PLC program</h2>
+<p>I configured a CPU 1211C with a tag table and a clear addressing of inputs and outputs. The main block (OB1) is split into 23 networks, each handling one step: the connection with Factory I/O, the base and lid stations for each colour, the belt function, the vision sensors, the assembly of blue, green and metal products, their stacking and finally their storage. The logic sits in reusable function blocks with their own instance data blocks (Detection, Assemble, Organize, Stacking, Station_base, Station_lid and Warehouse), which keeps the program easy to maintain.</p>
+<div class="gallery"><figure><img src="assets/tia-portal-program.jpg" alt="Main block of the program in TIA Portal" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Main block (OB1) in TIA Portal, with the function blocks in the project tree</figcaption></figure></div>
+<h2>Method</h2>
+<p>I started from the specification, then programmed and commissioned the PLC, and finally tested and validated the behaviour of the whole line in simulation.</p>
+<p><a class="btn alt" href="project-packaging.html">Related: PAC110 Packaging Machine</a><a class="btn alt" href="project-ros2-teleop.html">Next: ROS 2 Teleoperation</a></p>
+</main>
+<footer><div class="wrap">© 2026 Oussama Gaied · <a href="mailto:oussama.gaid@hotmail.fr">Email</a> · <a href="https://www.linkedin.com/in/gaid-oussama">LinkedIn</a> · <a href="cv.pdf">CV</a></div></footer>
+<div id="lb"><img alt=""></div>
+<script>
+var lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.gallery img').forEach(function(i){i.addEventListener('click',function(){li.src=i.src;lb.style.display='flex'})});
+lb.addEventListener('click',function(){lb.style.display='none'});
+</script>
+</body></html>
